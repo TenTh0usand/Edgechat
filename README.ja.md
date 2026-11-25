@@ -176,6 +176,8 @@ GitHub Actions はサーバーサイド暗号化の Worker Secrets を管理し�
 
 ## デプロイ
 
+既定のネイティブ R2 の設定手順は変わりません。特殊な用途では、任意の Secret 1 個で[カスタム S3 互換ストレージ](docs/s3-storage.md#english)を利用でき、公開バケットやブラウザー CORS は不要です。
+
 **初回ログイン：管理者の既定パスワードと公開登録はありません。schema SQL はアカウントを作成しません。** Actions では `EDGECHAT_ADMIN_USERNAME` / `EDGECHAT_ADMIN_PASSWORD` を Repository Secrets に設定し、手動デプロイでは管理者初期化 SQL を生成して実行してください。[初回管理者設定](docs/admin-bootstrap.md#english)にコマンドと設定漏れの対応を記載しています。ログイン後、管理者がユーザーや登録招待を作成します。
 
 ### GitHub Actions による自動デプロイ
@@ -219,7 +221,7 @@ Docker の説明は [DOCKER.md](DOCKER.md) を参照してください。
 
 現在、Room オフラインデータベース、WorkManager Outbox、FCM は含まれていません。アプリが停止してメッセージを受信できない場合、バックグラウンドでの即時通知は保証されません。
 
-ネイティブ `android/` Kotlin + Jetpack Compose クライアントは一時的に廃止され、既定のリリース版ではありません。ソース、API v1 契約、独立した CI は一時的に保持しています。
+旧 Jetpack Compose クライアントの開発は終了しました。サーバーは引き続き `/api/v1` を提供します。
 
 詳細は [Android クライアントドキュメント](https://echat.azora.top/guide/android.html) を参照してください。
 
@@ -294,7 +296,6 @@ Edgechat/
 │  ├─ migrations/        # データベースマイグレーション
 │  └─ src/               # API、認証、Durable Objects
 ├─ capacitor/            # Web UI ベースの Android クライアント
-├─ android/              # 一時的に保持されるネイティブ Android クライアント
 ├─ .github/workflows/    # 自動デプロイと CI
 ├─ wrangler.toml
 ├─ wrangler.demo.toml
